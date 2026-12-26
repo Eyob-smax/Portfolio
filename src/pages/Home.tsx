@@ -38,17 +38,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div data-wire className="relative mx-auto w-fit">
-            <span className="absolute inset-0 animate-ring rounded-full border-4 border-teal-soft" />
-            <span className="absolute inset-0 animate-ring rounded-full border-4 border-teal-soft [animation-delay:1.2s]" />
-            <img
-              src={portrait}
-              alt={profile.name}
-              width={640}
-              height={640}
-              className="size-48 relative rounded-full border-4 border-teal-soft bg-paper object-cover sm:size-64 lg:size-80"
-            />
-          </div>
+          <Portrait />
         </section>
         <Journal />
         <Story />
@@ -58,5 +48,23 @@ export default function Home() {
       <Skills />
       <Contact />
     </>
+  );
+}
+
+/** A cut-out photo standing in the ring: the head rises above it, the shoulders stay inside. */
+function Portrait() {
+  const ring = "absolute inset-x-0 bottom-0 aspect-square rounded-full";
+  return (
+    <div data-wire className="relative mx-auto w-48 sm:w-68 lg:w-88">
+      <span className={`${ring} animate-ring border-4 border-teal-soft`} />
+      <span className={`${ring} animate-ring border-4 border-teal-soft [animation-delay:1.2s]`} />
+      <span
+        className={`${ring} bg-teal bg-[linear-gradient(to_right,#ffffff24_1px,transparent_1px),linear-gradient(to_bottom,#ffffff24_1px,transparent_1px)] bg-size-[24px_24px] bg-center`}
+      />
+      <span className={`${ring} border-4 border-teal-deep`} />
+      <img src={portrait} alt={profile.name} width={720} height={831} className="relative w-full" />
+      {/* The lower half of the ring again, in front of the shoulders. */}
+      <span className={`${ring} border-4 border-teal-deep [clip-path:inset(50%_0_0)]`} />
+    </div>
   );
 }
