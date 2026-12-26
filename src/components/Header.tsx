@@ -39,7 +39,7 @@ function GitHubPill() {
       className="flex min-h-11 items-center gap-2.5 rounded-full bg-chip px-4 text-[0.95rem] font-medium hover:bg-line"
     >
       <SiGithub size={20} aria-hidden="true" />
-      <span className="max-sm:sr-only">@{GITHUB_USER}</span>
+      <span className="whitespace-nowrap max-sm:sr-only">@{GITHUB_USER}</span>
       {counts && <span className="text-muted max-lg:hidden">{counts}</span>}
     </a>
   );

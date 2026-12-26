@@ -5,7 +5,7 @@ import { profile, projects, type Group, type Project } from "@/content";
 import { projectImage } from "@/lib/images";
 import { useLit } from "@/lib/useLit";
 import Flow from "./Flow";
-import Loop from "./Loop";
+import Glide from "./Glide";
 
 const GROUPS: Record<Group, string> = {
   teams: "Companies and clients",
@@ -52,9 +52,9 @@ function LiveApps() {
 }
 
 /** A project hanging from the power line. */
-function Card({ project, copy }: { project: Project; copy: boolean }) {
+function Card({ project }: { project: Project }) {
   return (
-    <li className="group relative w-[min(26rem,82vw)] shrink-0 px-3 pt-9 before:absolute before:inset-x-0 before:top-2 before:h-0.75 before:bg-teal-soft">
+    <li className="group relative w-[min(26rem,82vw)] shrink-0 px-3 pt-9">
       <span aria-hidden="true" className="absolute top-2 left-1/2 h-7 w-0.5 bg-teal-soft" />
       <span
         aria-hidden="true"
@@ -78,7 +78,6 @@ function Card({ project, copy }: { project: Project; copy: boolean }) {
           <h4 className="text-xl font-bold">
             <Link
               to={`/projects/${project.slug}`}
-              tabIndex={copy ? -1 : undefined}
               className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
             >
               {project.title}
@@ -94,8 +93,7 @@ function Card({ project, copy }: { project: Project; copy: boolean }) {
 
 export default function Projects() {
   const [paused, setPaused] = useState(false);
-  const row = (items: Project[]) => (copy: boolean) =>
-    items.map((project) => <Card key={project.slug} project={project} copy={copy} />);
+  const row = (items: Project[]) => items.map((project) => <Card key={project.slug} project={project} />);
   const Icon = paused ? Play : Pause;
 
   return (
@@ -115,13 +113,13 @@ export default function Projects() {
           </button>
         </div>
       </div>
-      <Loop label="Projects for companies and clients" paused={paused}>
+      <Glide label="Projects for companies and clients" paused={paused}>
         {row(teams)}
-      </Loop>
+      </Glide>
       <h3 className="wrap mt-8 mb-5 text-2xl font-bold">My own work</h3>
-      <Loop label="My own projects" paused={paused} backwards>
+      <Glide label="My own projects" paused={paused}>
         {row(others)}
-      </Loop>
+      </Glide>
 
       <div className="wrap mt-6">
         <details className="sheet group/all">

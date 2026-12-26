@@ -36,16 +36,19 @@ export function Skills() {
   return (
     <section id="skills" className="wrap py-16 sm:py-24">
       <h2 className="section-title rise text-center">Tech stack and tools</h2>
-      <div className="mt-10 grid gap-10">
-        {skills.map(({ level, items }) => (
-          <div key={level}>
-            <h3 className="text-xl font-bold">{level}</h3>
-            <ul className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {skills.map(({ area, items }, i) => (
+          <div key={area} className={`sheet rise p-5 sm:p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
+            <h3 className="text-xl font-bold">{area}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
               {items.map((name) => {
                 const Icon = skillIcons[name];
                 return (
-                  <li key={name} className="sheet rise flex min-h-12 transition-[border-color,translate] duration-200 hover:-translate-y-1 hover:border-teal-soft items-center gap-3 px-4 font-semibold">
-                    {Icon && <Icon size={20} className="text-teal" aria-hidden="true" />}
+                  <li
+                    key={name}
+                    className="flex min-h-11 items-center gap-2.5 rounded-lg border border-line bg-mist px-3.5 py-1.5 leading-snug font-semibold transition-[border-color,translate] duration-200 hover:-translate-y-1 hover:border-teal-soft"
+                  >
+                    {Icon && <Icon size={20} className="shrink-0 text-teal-soft" aria-hidden="true" />}
                     {name}
                   </li>
                 );
@@ -53,14 +56,14 @@ export function Skills() {
             </ul>
           </div>
         ))}
-        <div>
-          <h3 className="text-xl font-bold">Studied</h3>
-          <ul className="mt-4 grid gap-1 text-lg">
-            {education.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </div>
+      </div>
+      <div className="mt-10">
+        <h3 className="text-xl font-bold">Studied</h3>
+        <ul className="mt-4 grid gap-1 text-lg">
+          {education.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
