@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
 
 const REQUESTS = 20;
 /** The replay runs slower than the real thing, so it can be followed. */
@@ -80,9 +79,9 @@ export default function BookingRace() {
       : `${booked} people were promised the same viewing.`;
 
   return (
-    <figure className="rounded-2xl bg-paper p-5 text-ink sm:p-7">
+    <figure className="p-5 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="text-xl font-bold">One viewing, 20 people</h2>
+        <p className="text-xl font-bold">One viewing, 20 people</p>
         <p className="text-muted">Tuesday, 10:00</p>
       </div>
 
@@ -98,7 +97,7 @@ export default function BookingRace() {
             aria-pressed={locked === value}
             onClick={() => run(value)}
             className={`min-h-11 rounded-lg px-2 font-semibold transition-colors ${
-              locked === value ? "bg-taxi text-white" : "text-muted hover:text-ink"
+              locked === value ? "bg-teal text-white" : "text-muted hover:text-ink"
             }`}
           >
             {value ? "With a lock" : "Without a lock"}
@@ -112,10 +111,10 @@ export default function BookingRace() {
             key={i}
             className={`grid h-11 place-items-center rounded-lg text-[0.8rem] font-semibold transition-colors duration-200 sm:h-13 sm:text-sm ${
               outcome === "booked"
-                ? "bg-daisy text-night"
+                ? "bg-lamp text-socket"
                 : outcome === "refused"
                   ? "border border-line text-muted"
-                  : "animate-pulse bg-taxi/20"
+                  : "animate-pulse bg-teal/20"
             }`}
           >
             {outcome === "booked" ? "Booked" : outcome === "refused" ? "Taken" : ""}
@@ -131,17 +130,13 @@ export default function BookingRace() {
           type="button"
           onClick={() => run(locked)}
           disabled={running}
-          className="btn bg-night text-white hover:bg-taxi-deep disabled:opacity-60 dark:bg-white dark:text-night dark:hover:bg-daisy"
+          className="btn bg-teal text-white hover:bg-press disabled:opacity-60"
         >
           Run it again
         </button>
       </div>
       <figcaption className="mt-4 border-t border-line pt-3 text-[0.9rem] text-muted">
-        A slowed-down simulation of a clash I solved in the{" "}
-        <Link className="text-link underline" to="/projects/propily-viewing-scheduler">
-          Propily scheduler
-        </Link>
-        .
+        A slowed-down simulation of the clash.
       </figcaption>
     </figure>
   );

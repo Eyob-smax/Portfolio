@@ -1,47 +1,87 @@
 @import "tailwindcss";
 @import "@fontsource-variable/schibsted-grotesk";
-@import "@fontsource-variable/instrument-sans";
 
-/* Addis Ababa's blue and white taxis, and the yellow Meskel daisy. */
+/* Teal on graph paper, with one warm colour for anything that is switched on. */
 @theme {
-  --color-taxi: #1546d8;
-  --color-taxi-deep: #0f36ac;
-  --color-daisy: #ffd426;
-  --color-night: #0c1226;
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-link: var(--link);
+  --color-teal: #4b7f7a;
+  --color-teal-soft: #5c8a84;
+  --color-teal-deep: #34605b;
+  --color-press: #34605b;
+  --color-lamp: #ffcf5c;
+  --color-socket: #1b2524;
+  --color-chip: #e6efee;
+  --color-bar: #f6f7f7;
+  --color-paper: #ffffff;
+  --color-mist: #f1f6f5;
+  --color-ink: #1b2524;
+  --color-muted: #52625f;
+  --color-line: #cddcda;
+  --color-link: #34605b;
   --font-display: "Schibsted Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --animate-voice: voice 900ms ease-in-out infinite alternate;
+  --animate-charge: charge 2.6s linear infinite;
+  --animate-deal: deal 600ms ease-out both;
+  --animate-strike: strike 1.4s linear both;
+  --animate-ring: ring 2.4s ease-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-hop: hop 1s ease-in-out 3;
+  @keyframes deal {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+  @keyframes voice {
+    from { transform: scaleY(0.3); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes charge {
+    from { offset-distance: var(--from); }
+    to { offset-distance: var(--to); }
+  }
+  /* A tube light catching. */
+  @keyframes strike {
+    0%, 18%, 26%, 46% { opacity: 0.15; }
+    20%, 24%, 48%, 52%, 62%, 100% { opacity: 1; }
+    56% { opacity: 0.4; }
+  }
+  @keyframes ring {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.35); opacity: 0; }
+  }
+  @keyframes float {
+    50% { transform: translateY(10px); }
+  }
+  @keyframes hop {
+    50% { transform: translateY(-10px); }
+  }
 }
 
-:root {
-  color-scheme: light dark;
-  --paper: #ffffff;
-  --ink: #0c1226;
-  --muted: #4f5877;
-  --line: #d6dcec;
-  --link: #1546d8;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0b1022;
-    --ink: #eef1fd;
-    --muted: #a9b2d1;
-    --line: #2a3355;
-    --link: #9db5ff;
-  }
+/* Lights off: the same page as a blueprint. */
+[data-lights="off"] {
+  --color-teal-soft: #6fbab0;
+  --color-teal-deep: #9ad8cf;
+  --color-paper: #10282a;
+  --color-mist: #17343a;
+  --color-ink: #eaf6f4;
+  --color-muted: #a8c4c2;
+  --color-line: #2c5054;
+  --color-link: #9ad8cf;
+  --color-chip: #1d3f44;
+  --color-bar: #0d2224;
 }
 
 @layer base {
   html {
+    color-scheme: light;
+    background: var(--color-paper);
     scroll-padding-top: 5rem;
   }
   body {
-    background: var(--paper);
-    color: var(--ink);
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(to right, #5c8a842b 1px, transparent 1px),
+      linear-gradient(to bottom, #5c8a842b 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.55;
     overflow-x: clip;
@@ -54,13 +94,15 @@
     line-height: 1.08;
     text-wrap: balance;
   }
+  [data-lights="off"] {
+    color-scheme: dark;
+  }
   button {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-daisy);
+    outline: 3px solid var(--color-teal-deep);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--color-night);
   }
 }
 
@@ -86,6 +128,52 @@
   transition: background-color 150ms, color 150ms;
 }
 
+/* An opaque sheet lying on the graph paper. */
+@utility sheet {
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--color-paper);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Things settle into place as they scroll in. Without support they are simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .unfold {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 3rem; }
+}
+@keyframes unfold {
+  from { opacity: 0.2; transform: perspective(1100px) rotateX(16deg) translateY(4rem) scale(0.94); }
+}
+
+/* Switching the lights: the new page opens out of the lamp that was pulled. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: open 700ms ease-in-out;
+}
+@keyframes open {
+  from { clip-path: circle(0 at var(--lamp-x, 50%) var(--lamp-y, 0)); }
+  to { clip-path: circle(150vmax at var(--lamp-x, 50%) var(--lamp-y, 0)); }
+}
+
 /* Markdown from the journal and the assistant. */
 .prose-sm > * + * {
   margin-top: 0.6em;
@@ -105,7 +193,7 @@
   font-weight: 700;
 }
 .prose-sm a {
-  color: var(--link);
+  color: var(--color-link);
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
@@ -116,6 +204,7 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: 0s !important;
+    transition-delay: 0s !important;
     animation: none !important;
   }
 }

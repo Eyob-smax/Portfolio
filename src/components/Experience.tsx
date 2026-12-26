@@ -1,78 +1,69 @@
 import { alongside, education, jobs, skills } from "@/content";
+import { skillIcons } from "@/lib/skillIcons";
 
 export function Experience() {
   return (
-    <section id="experience" className="wrap pb-16 sm:pb-24">
-      <h2 className="section-title">Where I have worked</h2>
-      <ol className="mt-8 border-b border-line">
+    <section id="experience" className="wrap py-10 sm:py-14">
+      <h2 className="section-title rise text-center">Where I have worked</h2>
+      <ol className="mt-10 grid gap-5 md:grid-cols-2">
         {jobs.map((job) => (
-          <li
-            key={job.org}
-            className="grid gap-x-10 gap-y-4 border-t border-line py-7 md:grid-cols-[1fr_17rem]"
-          >
-            <div>
-              <h3 className="text-xl font-bold">{job.org}</h3>
-              <p className="mt-1 font-medium">
-                {job.role}
-                <span className="text-muted">
-                  , {job.period}, {job.place}
-                </span>
-              </p>
-              <p className="mt-3 max-w-[62ch] text-muted">{job.summary}</p>
-            </div>
+          <li key={job.org} className="sheet rise p-6">
+            <h3 className="text-xl font-bold">{job.org}</h3>
+            <p className="mt-1 font-medium text-muted">
+              {job.role}, {job.place}
+            </p>
+            <p className="mt-3">{job.summary}</p>
             {job.result && (
-              <p>
-                <strong className="block font-display text-3xl font-bold tracking-tight text-link">
-                  {job.result.figure}
-                </strong>
+              <p className="mt-4">
+                <strong className="text-2xl font-bold text-link">{job.result.figure}</strong>{" "}
                 <span className="text-muted">{job.result.label}</span>
               </p>
             )}
           </li>
         ))}
-      </ol>
-
-      <div className="mt-12 grid gap-8 md:grid-cols-3">
         {alongside.map(({ title, text }) => (
-          <div key={title}>
-            <h3 className="text-lg font-bold">{title}</h3>
-            <p className="mt-2 text-muted">{text}</p>
-          </div>
+          <li key={title} className="sheet rise p-6">
+            <h3 className="text-xl font-bold">{title}</h3>
+            <p className="mt-3">{text}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
 
-const SIZES = [
-  "text-[clamp(1.5rem,3.4vw,2.5rem)] font-bold leading-tight",
-  "text-[clamp(1.1rem,1.8vw,1.35rem)] font-medium leading-relaxed",
-  "text-base leading-relaxed",
-];
-
 export function Skills() {
   return (
-    <section id="skills" className="bg-taxi text-white">
-      <div className="wrap py-16 sm:py-24">
-        <h2 className="section-title">What I work with</h2>
-        <dl className="mt-10 grid gap-10">
-          {skills.map(({ level, items }, i) => (
-            <div key={level} className="grid gap-3 md:grid-cols-[15rem_1fr] md:gap-10">
-              <dt className="pt-1 font-semibold text-daisy">{level}</dt>
-              <dd className={`font-display ${SIZES[i]}`}>{items.join(", ")}</dd>
-            </div>
-          ))}
-          <div className="grid gap-3 md:grid-cols-[15rem_1fr] md:gap-10">
-            <dt className="font-semibold text-daisy">Studied</dt>
-            <dd>
-              <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
-                {education.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </dd>
+    <section id="skills" className="wrap py-10 sm:py-14">
+      <h2 className="section-title rise text-center">Tech stack and tools</h2>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {skills.map(({ area, items }, i) => (
+          <div key={area} className={`sheet rise p-5 sm:p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
+            <h3 className="text-xl font-bold">{area}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {items.map((name) => {
+                const Icon = skillIcons[name];
+                return (
+                  <li
+                    key={name}
+                    className="flex min-h-11 items-center gap-2.5 rounded-lg border border-line bg-mist px-3.5 py-1.5 leading-snug font-semibold transition-[border-color,translate] duration-200 hover:-translate-y-1 hover:border-teal-soft"
+                  >
+                    {Icon && <Icon size={20} className="shrink-0 text-teal-soft" aria-hidden="true" />}
+                    {name}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </dl>
+        ))}
+      </div>
+      <div id="education" className="mt-10">
+        <h3 className="text-xl font-bold">Education</h3>
+        <ul className="mt-4 grid gap-1 text-lg">
+          {education.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
