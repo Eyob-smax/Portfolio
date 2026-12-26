@@ -1,19 +1,19 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
-
 import { createBrowserRouter, RouterProvider } from "react-router";
-import ProjectsDetail from "./pages/ProjectsDetail.tsx";
+import App from "./App";
+import Home from "./pages/Home";
+import ProjectPage from "./pages/ProjectPage";
+import "./index.css";
 
 const router = createBrowserRouter([
   {
-    path: "/",
     element: <App />,
-  },
-  {
-    path: "/projects/:id",
-    element: <ProjectsDetail />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/projects/:id", element: <ProjectPage /> },
+      { path: "*", element: <ProjectPage /> },
+    ],
   },
 ]);
 
