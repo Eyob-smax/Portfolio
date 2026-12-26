@@ -1,4 +1,4 @@
-import { ArrowUp, MessageCircle, X } from "lucide-react";
+import { ArrowUp, Bot, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -43,9 +43,9 @@ export default function AskAi() {
         ref={opener}
         type="button"
         onClick={() => setOpen(true)}
-        className="btn fixed right-4 bottom-4 z-40 border-2 border-white bg-night text-white shadow-lg hover:bg-taxi-deep sm:right-6 sm:bottom-6"
+        className="btn fixed right-4 bottom-4 z-40 animate-hop rounded-full! bg-teal text-white shadow-lg shadow-teal/50 hover:bg-press sm:right-6 sm:bottom-6"
       >
-        <MessageCircle size={20} aria-hidden="true" />
+        <Bot size={20} aria-hidden="true" />
         <span>
           Ask AI<span className="max-sm:sr-only"> about me</span>
         </span>
@@ -60,7 +60,7 @@ export default function AskAi() {
       onKeyDown={(e) => e.key === "Escape" && close()}
       className="fixed inset-x-3 bottom-3 z-40 flex h-[min(34rem,calc(100dvh-5.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-100"
     >
-      <div className="flex items-center justify-between bg-taxi py-2 pr-2 pl-5 text-white">
+      <div className="flex items-center justify-between bg-teal py-2 pr-2 pl-5 text-white">
         <h2 className="text-lg font-bold">Ask AI about me</h2>
         <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center">
           <X size={20} />
@@ -90,7 +90,7 @@ export default function AskAi() {
         )}
         {messages.map(({ id, from, text }) =>
           from === "visitor" ? (
-            <p key={id} className="ml-auto w-fit max-w-[85%] rounded-xl bg-taxi px-4 py-2 text-white">
+            <p key={id} className="ml-auto w-fit max-w-[85%] rounded-xl bg-teal px-4 py-2 text-white">
               {text}
             </p>
           ) : (
@@ -130,7 +130,7 @@ export default function AskAi() {
           type="submit"
           disabled={busy}
           aria-label="Send"
-          className="grid size-11 place-items-center rounded-lg bg-taxi text-white hover:bg-taxi-deep disabled:opacity-50"
+          className="grid size-11 place-items-center rounded-lg bg-teal text-white hover:bg-press disabled:opacity-50"
         >
           <ArrowUp size={20} />
         </button>

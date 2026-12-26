@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router";
+import Flow from "@/components/Flow";
 import { projects } from "@/content";
 import { projectImage } from "@/lib/images";
 
@@ -29,7 +30,7 @@ export default function ProjectPage() {
         <title>Project not found | Eyob Simachew</title>
         <h1 className="section-title">There is no project here</h1>
         <p className="mt-4 text-muted">The link may be old.</p>
-        <Link to="/#work" className="btn mt-8 bg-taxi text-white hover:bg-taxi-deep">
+        <Link to="/#projects" className="btn mt-8 bg-teal text-white hover:bg-press">
           See all projects
         </Link>
       </section>
@@ -41,21 +42,21 @@ export default function ProjectPage() {
   return (
     <article>
       <title>{`${project.title} | Eyob Simachew`}</title>
-      <header className="bg-taxi text-white">
+      <header className="border-b border-line bg-mist">
         <div className="wrap pt-6 pb-14">
-          <Link to="/#work" className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
+          <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
             <ArrowLeft size={18} aria-hidden="true" /> All projects
           </Link>
           <h1 className="mt-6 max-w-[18ch] text-[clamp(2.2rem,5.5vw,4rem)] font-bold">{project.title}</h1>
-          <p className="mt-5 max-w-[56ch] text-xl text-white/90">{project.summary}</p>
+          <p className="mt-5 max-w-[56ch] text-xl text-muted">{project.summary}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {project.visit && (
-              <a href={project.visit} target="_blank" rel="noopener noreferrer" className="btn bg-daisy text-night hover:bg-white">
+              <a href={project.visit} target="_blank" rel="noopener noreferrer" className="btn bg-teal text-white hover:bg-press">
                 {project.visitLabel ?? "Open the live site"}
               </a>
             )}
             {project.source && (
-              <a href={project.source} target="_blank" rel="noopener noreferrer" className="btn border-2 border-white hover:bg-white hover:text-taxi">
+              <a href={project.source} target="_blank" rel="noopener noreferrer" className="btn border border-teal bg-paper hover:bg-mist">
                 Read the code
               </a>
             )}
@@ -65,7 +66,7 @@ export default function ProjectPage() {
       </header>
 
       <div className="wrap grid gap-x-14 gap-y-10 py-14 md:grid-cols-[1fr_16rem]">
-        <div className="max-w-[65ch] space-y-5 text-lg">
+        <div className="sheet max-w-[68ch] space-y-5 p-6 text-lg sm:p-8">
           {project.details.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -83,6 +84,11 @@ export default function ProjectPage() {
       </div>
 
       <div className="wrap flex flex-wrap items-start gap-6 pb-16">
+        {project.flow && (
+          <div className="sheet w-full max-w-xl overflow-hidden">
+            <Flow steps={project.flow} />
+          </div>
+        )}
         {project.images.map((image, i) => (
           <img
             key={image}
@@ -94,7 +100,7 @@ export default function ProjectPage() {
         ))}
       </div>
 
-      <Link to={`/projects/${next.slug}`} className="group block border-t border-line">
+      <Link to={`/projects/${next.slug}`} className="group block border-t border-line bg-mist">
         <span className="wrap flex items-center justify-between gap-6 py-10">
           <span>
             <span className="text-muted">Next project</span>

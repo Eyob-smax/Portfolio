@@ -4,7 +4,10 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import App from "./App";
 import Home from "./pages/Home";
 import ProjectPage from "./pages/ProjectPage";
+import { restoreLights } from "./lib/lights";
 import "./index.css";
+
+restoreLights();
 
 const router = createBrowserRouter([
   {

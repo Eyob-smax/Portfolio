@@ -61,63 +61,81 @@ export default function Journal() {
     return () => controller.abort();
   }, []);
 
+  const [latest, ...older] = posts ?? [];
   return (
-    <section id="journal" className="wrap py-16 sm:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h2 className="section-title">Journal</h2>
-          <p className="mt-3 max-w-prose text-muted">
-            What I learn and share on my Telegram channel.
-          </p>
-        </div>
-        <a
-          href={profile.channel}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn bg-taxi text-white hover:bg-taxi-deep"
-        >
-          Follow on Telegram
-        </a>
-      </div>
-
-      {failed && (
-        <p className="mt-10 text-muted">
-          The journal could not be loaded. You can read it{" "}
-          <a className="text-link underline" href={profile.channel}>
-            on Telegram
+    <section id="journal" className="wrap py-10 lg:py-16">
+      <div data-wire className="sheet overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-mist p-5 sm:px-8">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">Latest from DevWithEyob</h2>
+            <p className="mt-1 text-muted">I write here for other developers, on Telegram.</p>
+          </div>
+          <a href={profile.channel} target="_blank" rel="noopener noreferrer" className="btn bg-teal text-white hover:bg-press">
+            Join the channel
           </a>
-          .
-        </p>
-      )}
-      {!failed && !posts && (
-        // About as tall as the list, so links to sections below land correctly.
-        <p className="mt-10 min-h-[78rem] text-muted md:min-h-[38rem]">Loading posts…</p>
-      )}
-      {posts?.length === 0 && <p className="mt-10 text-muted">No posts yet.</p>}
+        </div>
 
-      {posts && posts.length > 0 && (
-        <ul className="mt-10 grid gap-x-10 md:grid-cols-2">
-          {posts.map((post) => {
-            const { title, text } = split(post.post);
-            return (
-              <li key={post.id} className="group relative border-t border-line py-6">
-                <p className="text-[0.95rem] text-muted">{formatDate(post.createdAt)}</p>
-                <h3 className="mt-1 text-xl font-bold">
-                  <a
-                    href={post.post_link ?? profile.channel}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+        {/* Reserves about the height of the list, so links to sections below land correctly. */}
+        <div className="min-h-[34rem] lg:min-h-[26rem]">
+          {failed && (
+            <p className="p-8 text-muted">
+              The articles could not be loaded. You can read them{" "}
+              <a className="text-link underline" href={profile.channel}>
+                on Telegram
+              </a>
+              .
+            </p>
+          )}
+          {!failed && !posts && <p className="p-8 text-muted">Loading articles…</p>}
+          {posts?.length === 0 && <p className="p-8 text-muted">No articles yet.</p>}
+          {latest && (
+            <div className="grid lg:grid-cols-[1.1fr_1fr]">
+              <Latest post={latest} />
+              <ul className="max-lg:border-t lg:border-l border-line">
+                {older.map((post, i) => (
+                  <li
+                    key={post.id}
+                    className="group relative border-line px-5 py-4 transition-colors not-first:border-t hover:bg-mist sm:px-8"
                   >
-                    {title}
-                  </a>
-                </h3>
-                <p className="mt-2 line-clamp-3 text-muted">{text}</p>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                    <div className="animate-deal" style={{ animationDelay: `${200 + i * 110}ms` }}>
+                      <h3 className="text-lg font-bold">
+                        <ArticleLink post={post} />
+                      </h3>
+                      <p className="mt-0.5 text-[0.95rem] text-muted">{formatDate(post.createdAt)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
     </section>
+  );
+}
+
+function ArticleLink({ post }: { post: Post }) {
+  return (
+    <a
+      href={post.post_link ?? profile.channel}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+    >
+      {split(post.post).title}
+    </a>
+  );
+}
+
+function Latest({ post }: { post: Post }) {
+  return (
+    <article className="group relative flex animate-deal flex-col p-5 sm:p-8">
+      <p className="text-muted">{formatDate(post.createdAt)}</p>
+      <h3 className="mt-2 text-[clamp(1.6rem,3vw,2.3rem)] font-bold">
+        <ArticleLink post={post} />
+      </h3>
+      <p className="mt-4 line-clamp-7 text-lg text-muted">{split(post.post).text}</p>
+      <p className="mt-auto pt-5 font-semibold text-link">Read the article</p>
+    </article>
   );
 }

@@ -10,7 +10,7 @@ export default function App() {
       <main>
         <Outlet />
       </main>
-      <footer className="bg-night text-white">
+      <footer className="border-t border-line bg-mist">
         <p className="wrap py-8 pb-24 sm:pb-8">
           © {new Date().getFullYear()} {profile.name}, {profile.location}
         </p>

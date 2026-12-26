@@ -5,7 +5,7 @@ import { BASE_URL } from "@/lib/config";
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "failed"; reason: string };
 
 const FIELD =
-  "mt-1.5 w-full rounded-lg border-2 border-night bg-white px-3.5 py-2.5 text-base text-night placeholder:text-night/55";
+  "mt-1.5 w-full rounded-lg border border-muted bg-paper px-3.5 py-2.5 text-base text-ink placeholder:text-ink/55";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -39,12 +39,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-daisy text-night">
+    <section id="contact">
       <div className="wrap grid gap-12 py-16 sm:py-24 md:grid-cols-2">
         <div>
           <h2 className="section-title">Tell me what you are building</h2>
           <p className="mt-4 max-w-[44ch] text-lg">
-            I am in Addis Ababa and work remotely with teams in Europe and the US.
+            I am in Addis Ababa and work remotely with teams in Europe and the US. This is where the next chapter starts.
           </p>
           <ul className="mt-8 grid gap-1 text-lg font-semibold">
             <li>
@@ -74,7 +74,7 @@ export default function Contact() {
           </ul>
         </div>
 
-        <form onSubmit={send} className="grid content-start gap-5">
+        <form onSubmit={send} className="sheet grid content-start gap-5 p-5 sm:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="font-semibold">
               Name
@@ -93,7 +93,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status.kind === "sending"}
-              className="btn bg-night text-white hover:bg-taxi-deep disabled:opacity-60"
+              className="btn bg-teal text-white hover:bg-press disabled:opacity-60"
             >
               {status.kind === "sending" ? "Sending…" : "Send message"}
             </button>
