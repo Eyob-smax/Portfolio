@@ -22,7 +22,9 @@ export default function Home() {
             <h1 className="text-[clamp(2.1rem,4.4vw,3.6rem)] font-bold leading-[1.15]! uppercase">
               Hi, I’m Eyob, a <span className="inline-block animate-strike text-teal-soft">full-stack</span> engineer
             </h1>
-            <p className="mt-5 max-w-[46ch] text-xl text-muted max-lg:mx-auto">Backend focused. {profile.intro}</p>
+            <p className="mt-5 max-w-[46ch] text-xl text-muted max-lg:mx-auto">
+              <strong className="font-bold text-teal-soft">Backend focused.</strong> {profile.intro}
+            </p>
             <div className="mt-8 flex flex-wrap gap-4 max-lg:justify-center">
               <a
                 href="/Resume.pdf"
