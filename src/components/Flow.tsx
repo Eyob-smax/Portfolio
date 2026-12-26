@@ -1,7 +1,7 @@
 /** The path a request takes, for work that has no screen to show. */
-export default function Flow({ steps }: { steps: string[] }) {
+export default function Flow({ steps, compact = false }: { steps: string[]; compact?: boolean }) {
   return (
-    <ol className="grid h-full content-center gap-2 bg-mist p-6">
+    <ol className={`grid h-full content-center bg-mist ${compact ? "gap-1.5 p-4 text-[0.95rem]" : "gap-2 p-6"}`}>
       {steps.map((step, i) => (
         <li key={step} className="grid grid-cols-[1.25rem_1fr] items-center gap-4 font-semibold">
           <span className="relative grid h-full place-items-center">
@@ -11,7 +11,7 @@ export default function Flow({ steps }: { steps: string[] }) {
               style={{ animationDelay: `${i * 300}ms` }}
             />
           </span>
-          <span className="rounded-lg border border-line bg-paper px-4 py-2">{step}</span>
+          <span className={`rounded-lg border border-line bg-paper px-4 ${compact ? "py-1" : "py-2"}`}>{step}</span>
         </li>
       ))}
     </ol>
