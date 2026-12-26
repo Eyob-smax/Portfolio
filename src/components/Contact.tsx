@@ -40,7 +40,7 @@ export default function Contact() {
 
   return (
     <section id="contact">
-      <div className="wrap grid gap-12 py-16 sm:py-24 md:grid-cols-2">
+      <div className="wrap grid gap-12 py-10 sm:py-14 md:grid-cols-2">
         <div>
           <h2 className="section-title">Tell me what you are building</h2>
           <p className="mt-4 max-w-[44ch] text-lg">

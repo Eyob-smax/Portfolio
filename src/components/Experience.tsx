@@ -3,7 +3,7 @@ import { skillIcons } from "@/lib/skillIcons";
 
 export function Experience() {
   return (
-    <section id="experience" className="wrap py-16 sm:py-24">
+    <section id="experience" className="wrap py-10 sm:py-14">
       <h2 className="section-title rise text-center">Where I have worked</h2>
       <ol className="mt-10 grid gap-5 md:grid-cols-2">
         {jobs.map((job) => (
@@ -34,7 +34,7 @@ export function Experience() {
 
 export function Skills() {
   return (
-    <section id="skills" className="wrap py-16 sm:py-24">
+    <section id="skills" className="wrap py-10 sm:py-14">
       <h2 className="section-title rise text-center">Tech stack and tools</h2>
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {skills.map(({ area, items }, i) => (
@@ -57,8 +57,8 @@ export function Skills() {
           </div>
         ))}
       </div>
-      <div className="mt-10">
-        <h3 className="text-xl font-bold">Studied</h3>
+      <div id="education" className="mt-10">
+        <h3 className="text-xl font-bold">Education</h3>
         <ul className="mt-4 grid gap-1 text-lg">
           {education.map((line) => (
             <li key={line}>{line}</li>

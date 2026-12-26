@@ -1,4 +1,4 @@
-import { User } from "lucide-react";
+import { Hospital, User } from "lucide-react";
 import { useState } from "react";
 import type { Chapter } from "@/content";
 import { useTurn } from "@/lib/useTurn";
@@ -327,53 +327,79 @@ function Line({ width, lit, delay, strong }: { width: number; lit: boolean; dela
   );
 }
 
-/** Made-up recordings: how clear each one is, and whether a real person made it. */
-const RECORDINGS = [
-  [92, true], [34, false], [71, true], [48, true], [18, false], [83, true], [57, false], [64, true],
-  [41, true], [88, true], [26, false], [76, true], [52, true], [45, false], [95, true], [61, true],
-  [12, false], [79, true], [38, true], [67, true], [54, true], [30, false], [86, true], [73, true],
+/** Each letter of the sign, with its place in the planned name and in the mistyped one. */
+const SIGN = [
+  ["A", 0, 0], ["f", 1, 3], ["r", 2, 1], ["i", 3, 2], ["Q", 4, 4], ["u", 5, 5], ["e", 6, 6], ["u", 7, 7], ["e", 8, 8],
 ] as const;
+const AHEAD = 5;
 
-function Threshold() {
-  const [limit, setLimit] = useState(50);
-  const lost = RECORDINGS.filter(([clarity, real]) => real && clarity < limit).length;
-  const leaked = RECORDINGS.filter(([clarity, real]) => !real && clarity >= limit).length;
+/** The mistyped name, and a clinic queue that moves while you stay at home. */
+function Queue({ lit }: SceneProps) {
+  const [corrected, setCorrected] = useState(false);
+  const typo = lit && !corrected;
+  // One extra step, so "your turn" stays on screen a little longer.
+  const served = Math.min(useTurn(AHEAD + 2, lit, 1500), AHEAD);
+  const ahead = AHEAD - served;
   return (
     <div className="p-5 sm:p-7">
-      <div className="relative flex h-48 items-end gap-1 border-b-2 border-ink sm:gap-1.5" aria-hidden="true">
-        {RECORDINGS.map(([clarity, real], i) => (
+      <div role="img" aria-label={typo ? "ArifQueue" : "AfriQueue"} className="relative mx-auto h-12 max-w-md sm:h-16">
+        {SIGN.map(([letter, planned, typed], i) => (
           <span
             key={i}
-            style={{ height: `${clarity}%` }}
-            className={`flex-1 rounded-t transition-colors ${
-              clarity < limit ? "bg-line" : real ? "bg-teal" : "bg-lamp"
-            }`}
-          />
+            style={{ translate: `${(typo ? typed : planned) * 100}%`, transitionDelay: lit ? `${i * 90}ms` : undefined }}
+            className="absolute inset-y-0 left-0 w-1/9 p-0.5 transition-[translate] duration-700"
+          >
+            <span
+              className={`grid h-full place-items-center rounded-md border-2 border-teal-deep font-display text-xl font-bold transition-colors duration-700 sm:text-3xl ${
+                typo && planned !== typed ? "bg-lamp text-socket" : "bg-paper"
+              }`}
+            >
+              {letter}
+            </span>
+          </span>
         ))}
-        <span className="absolute inset-x-0 border-t-2 border-dashed border-ink" style={{ bottom: `${limit}%` }} />
       </div>
-      <label className="mt-5 block font-semibold">
-        How strict is the check?
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={limit}
-          onChange={(e) => setLimit(Number(e.target.value))}
-          className="mt-1 h-11 w-full accent-teal"
-        />
-      </label>
-      <dl aria-live="polite" className="mt-1 grid grid-cols-2 gap-4">
-        <div>
-          <dd className="text-3xl font-bold">{lost}</dd>
-          <dt className="text-muted">real people rejected</dt>
+      <div className="mt-3 text-center">
+        <button
+          type="button"
+          onClick={() => setCorrected(!corrected)}
+          className="min-h-11 px-3 font-semibold text-link underline underline-offset-4"
+        >
+          {corrected ? "Put the typo back" : "Correct the typo"}
+        </button>
+      </div>
+
+      <div className="mt-4 rounded-xl bg-mist p-5">
+        <div className="flex items-end gap-3 border-b-2 border-teal-deep pb-1" aria-hidden="true">
+          <Hospital size={44} strokeWidth={1.5} className="shrink-0 text-teal-soft" />
+          <div className="relative h-10 flex-1 overflow-hidden">
+            {Array.from({ length: AHEAD + 1 }, (_, i) => {
+              const you = i === AHEAD;
+              return (
+                <span
+                  key={i}
+                  style={{ translate: `${(i - served) * 100}%` }}
+                  className={`absolute bottom-0 left-0 grid w-1/6 place-items-center px-0.5 ${FADE} ${i < served ? "opacity-0" : ""}`}
+                >
+                  <span
+                    className={`grid aspect-square w-full max-w-9 place-items-center rounded-full border-2 border-teal-deep ${
+                      you ? "bg-lamp text-socket" : "bg-paper text-teal-soft"
+                    }`}
+                  >
+                    <User className="size-1/2" />
+                  </span>
+                </span>
+              );
+            })}
+          </div>
         </div>
-        <div>
-          <dd className="text-3xl font-bold">{leaked}</dd>
-          <dt className="text-muted">bad recordings kept</dt>
-        </div>
-      </dl>
-      <p className="mt-4 border-t border-line pt-3 text-[0.9rem] text-muted">24 made-up recordings, to show the choice.</p>
+        <p className="mt-4 text-lg font-semibold">
+          {ahead > 0 ? `${ahead} ${ahead === 1 ? "person" : "people"} ahead of you` : "It is your turn"}
+        </p>
+        <p className="text-muted">
+          {ahead > 2 ? "Stay at home for now." : ahead > 0 ? "Time to leave." : "The clinic is ready for you."}
+        </p>
+      </div>
     </div>
   );
 }
@@ -466,8 +492,8 @@ export default function Scene({ id, lit }: SceneProps & { id: Chapter["id"] }) {
       return <Voices lit={lit} />;
     case "career":
       return <Career lit={lit} />;
-    case "recordings":
-      return <Threshold />;
+    case "queue":
+      return <Queue lit={lit} />;
     case "crawler":
       return <Crawler lit={lit} />;
     case "viewing":

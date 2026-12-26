@@ -97,7 +97,7 @@ export default function Projects() {
   const Icon = paused ? Play : Pause;
 
   return (
-    <section id="projects" className="py-16 sm:py-24">
+    <section id="projects" className="py-10 sm:py-14">
       <div className="wrap">
         <h2 className="section-title rise text-center">My projects</h2>
         <LiveApps />
