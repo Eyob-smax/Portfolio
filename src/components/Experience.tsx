@@ -1,4 +1,5 @@
 import { alongside, education, jobs, skills } from "@/content";
+import { KeyFacts } from "@/components/KeyFacts";
 import { skillIcons } from "@/lib/skillIcons";
 
 export function Experience() {
@@ -12,7 +13,9 @@ export function Experience() {
             <p className="mt-1 font-medium text-muted">
               {job.role}, {job.place}
             </p>
-            <p className="mt-3">{job.summary}</p>
+            <p className="mt-3">
+              <KeyFacts text={job.summary} />
+            </p>
             {job.result && (
               <p className="mt-4">
                 <strong className="text-2xl font-bold text-link">{job.result.figure}</strong>{" "}
@@ -24,7 +27,9 @@ export function Experience() {
         {alongside.map(({ title, text }) => (
           <li key={title} className="sheet rise p-6">
             <h3 className="text-xl font-bold">{title}</h3>
-            <p className="mt-3">{text}</p>
+            <p className="mt-3">
+              <KeyFacts text={text} />
+            </p>
           </li>
         ))}
       </ol>
